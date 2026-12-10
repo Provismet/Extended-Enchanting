@@ -1,1 +1,1 @@
-- Updated to 26.x Minecraft versions.
+Updated to 26.4 Minecraft.

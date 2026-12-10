@@ -7,15 +7,12 @@ import com.provismet.combatplus.utility.CombatPlusRegistries;
 import com.provismet.extendedenchanting.ExtendedEnchantingMain;
 import com.provismet.extendedenchanting.interfaces.IMixinLivingEntity;
 import com.provismet.lilylib.util.Relations;
-import java.util.Optional;
-import java.util.function.Predicate;
 import net.minecraft.core.Registry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -28,6 +25,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Optional;
+import java.util.function.Predicate;
 
 public abstract class EELambdas {
     public static void register () {
@@ -71,7 +71,7 @@ public abstract class EELambdas {
 
             for (int i = 0; i < 16; ++i) {
                 double x = pos.x() + (user.getRandom().nextDouble() - 0.5) * 16.0;
-                double y = Mth.clamp(pos.y() + (double)(user.getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + world.getLogicalHeight() - 1);
+                double y = Math.clamp(pos.y() + (double)(user.getRandom().nextInt(16) - 8), world.getMinY(), world.getMinY() + world.getLogicalHeight() - 1);
                 double z = pos.z() + (user.getRandom().nextDouble() - 0.5) * 16.0;
 
                 if (user.isPassenger()) user.stopRiding();
